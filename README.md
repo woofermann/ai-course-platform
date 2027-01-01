@@ -12,6 +12,10 @@ Participants should be able to take their work with them when they change instit
 
 OpenAI is the primary integration. Deployment targets can vary by cohort. Each operator remains responsible for applicable laws, provider terms and data residency requirements.
 
+## Licensing
+
+The platform software is available under the [Apache License 2.0](LICENSE). The original course materials are separately protected, including content embedded in source files. See [licensing boundaries and reuse examples](CONTENT-RIGHTS.md) before distributing a course or a bundled copy.
+
 ## Project status
 
 | Available in this repository | Planned development |
