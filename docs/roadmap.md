@@ -18,13 +18,13 @@ Track attempted and completed launches with the same denominator. Record where p
 
 ## Proposed public contribution
 
-The reusable component is a small deployment connector for educators and first-time builders. A candidate release includes the MCP contract, reference adapter, a local simulator, example skills, synthetic fixtures, failure cases and a teacher guide. Keep the hosted portal, learner data, proprietary materials and infrastructure credentials separate. Review rights, choose a license and complete a security review before publication.
+The reusable component is a small deployment connector for educators and first-time builders. A candidate release includes the MCP contract, reference adapter, a local simulator, example skills, synthetic fixtures, failure cases and a teacher guide. Keep the hosted portal, learner data, proprietary materials and infrastructure credentials separate. Review rights, choose a license and complete a security review before distributing the kit.
 
 Use Codex to reproduce issues from sanitized reports, review adapter changes, expand regression coverage, check documentation against examples and prepare release notes. Maintainers review changes, decide on releases and handle vulnerability reports privately. Track review time, regressions caught and external contributions linked to actual issues and pull requests.
 
 ## OpenAI program fit
 
-[Codex for Open Source](https://openai.com/form/codex-for-oss/) supports maintainers of active open-source projects. Selected maintainers can receive six months of ChatGPT Pro including Codex. The current private course repository does not establish an open-source maintenance record. Program acceptance and credits are unconfirmed. Budget for hosting and model calls independently.
+[Codex for Open Source](https://openai.com/form/codex-for-oss/) supports maintainers of active open-source projects. Selected maintainers can receive six months of ChatGPT Pro including Codex. Public visibility alone does not establish an open-source license, independent adoption or a maintenance record. Program acceptance and credits are unconfirmed. Budget for hosting and model calls independently.
 
 Before applying, collect public release links, evidence of use by independent instructors or projects, maintained issues and pull requests, and a concrete example of Codex reducing maintenance work. Explain why the connector matters to other builders and what the maintainer will do with six months of support. Distinguish classroom pilots from external adoption.
 

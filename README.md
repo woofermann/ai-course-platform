@@ -6,6 +6,12 @@ Imagine finishing a meeting with three pages of notes. You ask ChatGPT to separa
 
 The difficult step for a beginner is often everything between a working prototype and that first link. Our proposed deployment connector handles server setup, private connectivity, release checks and recovery. The learner chooses who gets access, approves changes and can see what actually happened.
 
+## Geographic independence
+
+Participants should be able to take their work with them when they change institutions, hosting providers or locations. The design keeps language, time zone, currency and hosting location independently configurable. Each connector should disclose where it sends data, what access it needs and whether the service is available to the participant. Where an integration is unavailable, the course should offer a manual path using portable files.
+
+OpenAI is the primary integration. Deployment targets can vary by cohort. Each operator remains responsible for applicable laws, provider terms and data residency requirements.
+
 ## Project status
 
 | Available in this repository | Planned development |
@@ -14,14 +20,14 @@ The difficult step for a beginner is often everything between a working prototyp
 | Lesson content, quizzes, practice forms, slides and Google Sheets sync code | OpenAI-powered tools, an MCP deployment connector, managed sandboxes and learner-owned servers |
 | Demo accounts and local setup | Guided private previews, explicit publishing, rollback and follow-up measurement |
 
-The current app runs without an OpenAI API key. The infrastructure described below is a design proposal. The course interface and teaching materials are currently in Russian.
+The current app runs without an OpenAI API key. The infrastructure described below is a design proposal.
 
 ## Explore the project
 
 - [Learning design and product strategy](docs/learning.md) covers the eight sessions, participant workspace, teaching approach and evidence of impact.
 - [OpenAI integration and deployment design](docs/deployment.md) follows one project from ChatGPT to a private preview and a recoverable release.
 - [Pilot and open-source roadmap](docs/roadmap.md) defines delivery milestones, maintenance work and evidence for a potential OpenAI application.
-- [Original v3 requirements in Russian](course-v3-spec.md) record the earlier design. The English roadmap describes the proposed next iteration.
+- [Original v3 requirements](course-v3-spec.md) record the earlier design. The English roadmap describes the proposed next iteration.
 
 ## Run the course locally
 
