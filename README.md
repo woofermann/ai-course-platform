@@ -1,12 +1,31 @@
-# ИИ: от запроса к системе
+# AI: From Prompt to System
 
-Учебная платформа на Python и SQLite. Основная версия открывается по пути `/`, новая программа из восьми занятий — по пути `/course-v3`. Целевая методика описана в [требованиях](course-v3-spec.md).
+**A guided path from a recurring task to a service you can run yourself.** We are building a learning platform that gives first-time builders access to deployment infrastructure through OpenAI tools and a small set of connectors.
 
-В основу взяты исходники сервера. Для новой программы включены более свежие локальные версии `static/v3.js` и `static/v3.css`. Персональные настройки синхронизации вынесены из кода.
+Imagine finishing a meeting with three pages of notes. You ask ChatGPT to separate decisions from suggestions, check each commitment against the notes and save a useful review routine. Once you have used it several times, you turn it into a small app. A colleague opens a private link, corrects a due date and confirms the summary. When an update breaks the app, you can restore yesterday’s version.
 
-## Запуск на своём компьютере
+The difficult step for a beginner is often everything between a working prototype and that first link. Our proposed deployment connector handles server setup, private connectivity, release checks and recovery. The learner chooses who gets access, approves changes and can see what actually happened.
 
-В каталоге проекта выполните команды для Python 3 на macOS или Linux.
+## Project status
+
+| Available in this repository | Planned development |
+| --- | --- |
+| Python and SQLite course portal, original interface at `/` and eight-session pilot at `/course-v3` | Persistent learner workspace with reusable workflows and project history |
+| Lesson content, quizzes, practice forms, slides and Google Sheets sync code | OpenAI-powered tools, an MCP deployment connector, managed sandboxes and learner-owned servers |
+| Demo accounts and local setup | Guided private previews, explicit publishing, rollback and follow-up measurement |
+
+The current app runs without an OpenAI API key. The infrastructure described below is a design proposal. The course interface and teaching materials are currently in Russian.
+
+## Explore the project
+
+- [Learning design and product strategy](docs/learning.md) covers the eight sessions, participant workspace, teaching approach and evidence of impact.
+- [OpenAI integration and deployment design](docs/deployment.md) follows one project from ChatGPT to a private preview and a recoverable release.
+- [Pilot and open-source roadmap](docs/roadmap.md) defines delivery milestones, maintenance work and evidence for a potential OpenAI application.
+- [Original v3 requirements in Russian](course-v3-spec.md) record the earlier design. The English roadmap describes the proposed next iteration.
+
+## Run the course locally
+
+From the repository root on macOS or Linux with Python 3 installed, run
 
 ```sh
 python3 -m venv .venv
@@ -16,14 +35,13 @@ python3 app.py init-demo
 python3 app.py serve
 ```
 
-Команда init-demo покажет пароли новых учебных аккаунтов. Войдите на http://127.0.0.1:8000/ и откройте http://127.0.0.1:8000/course-v3 в том же браузере.
+Keep the generated demo passwords private. Sign in at [the local portal](http://127.0.0.1:8000/) and open [the pilot](http://127.0.0.1:8000/course-v3) in the same browser.
 
-## Данные и настройки
+## Operating the current portal
 
-- COURSE_DB задаёт путь к базе. По умолчанию это data/course.sqlite3.
-- Для резервной копии выполните `python3 app.py backup --output /путь/к/копии.sqlite3`. Храните копии отдельно от исходников.
-- При работе через HTTPS задайте COURSE_SECURE_COOKIE=1.
-- Для синхронизации с Google Таблицами задайте COURSE_GOOGLE_CREDS (путь к JSON-ключу сервисного аккаунта) и COURSE_GOOGLE_BOOKS (JSON-объект вида `{"student@example.org":"spreadsheet_id"}`). Предоставьте сервисному аккаунту доступ на запись только к нужным таблицам. Эти настройки нужны и при обновлении существующей установки.
-- Скрипт sync_existing.py записывает несинхронизированные ответы в настроенные таблицы. Запускайте его только после проверки базы и соответствия адресов таблицам.
+- `COURSE_DB` defaults to `data/course.sqlite3`. Back up with `python3 app.py backup --output /path/outside/repo/course.sqlite3`.
+- Set `COURSE_SECURE_COOKIE=1` when serving over HTTPS.
+- For optional Google Sheets synchronization, set `COURSE_GOOGLE_CREDS` to a service account JSON key path and `COURSE_GOOGLE_BOOKS` to an email-to-sheet-ID mapping such as `{"student@example.org":"spreadsheet_id"}`. Grant write access only to intended sheets. Configure both settings before upgrading an existing deployment.
+- `sync_existing.py` writes pending submissions to configured sheets. Verify the database and mapping first. The pilot has separate storage. Check coverage before relying on exports.
 
-Репозиторий не содержит рабочую базу, загруженные участницами файлы и ключи доступа.
+Keep credentials, learner uploads and production data outside Git. This snapshot combines server sources with newer local v3 JavaScript and CSS. A GitHub update does not deploy the running portal.
