@@ -10,6 +10,9 @@ from course_copy import GUIDES, LESSON_NOTES
 from management_os import MANAGEMENT_OS, THEORY_LINKS
 from lesson_quizzes import LESSON_QUIZZES
 from course_v3.curriculum import DATA as COURSE_V3, MODULES as V3_MODULES, QUIZZES as V3_QUIZZES
+def quiz_key(lesson):
+    return "basic-"+lesson if lesson in ("06","07","08") else lesson
+
 V3_MOD={m['id']:m for m in V3_MODULES}
 ROOT=Path(__file__).parent
 DB=Path(os.environ.get('COURSE_DB',str(ROOT/'data/course.sqlite3')))
@@ -244,7 +247,7 @@ class Handler(BaseHTTPRequestHandler):
                 c.execute('CREATE TABLE IF NOT EXISTS v3_work(user_id INTEGER NOT NULL,module TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT "draft",revision INTEGER NOT NULL,updated INTEGER NOT NULL,sync TEXT,PRIMARY KEY(user_id,module))')
                 c.execute('CREATE TABLE IF NOT EXISTS v3_quiz(user_id INTEGER NOT NULL,lesson TEXT NOT NULL,answers TEXT NOT NULL,score INTEGER NOT NULL,attempts INTEGER NOT NULL,PRIMARY KEY(user_id,lesson))')
                 mine={r['module']:{'body':json.loads(r['body']),'status':r['status'],'revision':r['revision'],'sync':r['sync'] or 'Пока нет сохранённых ответов','updated':r['updated']} for r in c.execute('SELECT * FROM v3_work WHERE user_id=?',(uid,))}
-                quizrows={r['lesson']:{'answers':json.loads(r['answers']),'score':r['score'],'attempts':r['attempts']} for r in c.execute('SELECT * FROM v3_quiz WHERE user_id=?',(uid,))}
+                quizrows={key:{'answers':json.loads(r['answers']),'score':r['score'],'attempts':r['attempts']} for r in c.execute('SELECT * FROM v3_quiz WHERE user_id=?',(uid,)) if (key:=r['lesson'].removeprefix('basic-')) in V3_QUIZZES and r['lesson']==quiz_key(key)}
                 quizzes={lesson:[{'q':q,'options':opts,'correct':correct,'why':why} for q,opts,correct,why in qs] for lesson,qs in V3_QUIZZES.items()}
                 students=[]
                 if u['role']=='teacher':
@@ -273,8 +276,8 @@ class Handler(BaseHTTPRequestHandler):
             if p=='/api/v3/quiz' and method=='POST':
                 lesson=str(b.get('lesson',''));answers=b.get('answers')
                 if u['role']!='student' or lesson not in V3_QUIZZES or not isinstance(answers,list) or len(answers)!=5 or any(type(x) is not int or x not in range(3) for x in answers):raise APIError(400,'Ответьте на все пять вопросов')
-                questions=V3_QUIZZES[lesson];score=sum(answer==question[2] for answer,question in zip(answers,questions));old=c.execute('SELECT attempts FROM v3_quiz WHERE user_id=? AND lesson=?',(uid,lesson)).fetchone();attempts=(old['attempts'] if old else 0)+1
-                c.execute('INSERT INTO v3_quiz VALUES(?,?,?,?,?) ON CONFLICT(user_id,lesson) DO UPDATE SET answers=excluded.answers,score=excluded.score,attempts=excluded.attempts',(uid,lesson,json.dumps(answers),score,attempts));c.commit()
+                questions=V3_QUIZZES[lesson];score=sum(answer==question[2] for answer,question in zip(answers,questions));old=c.execute('SELECT attempts FROM v3_quiz WHERE user_id=? AND lesson=?',(uid,quiz_key(lesson))).fetchone();attempts=(old['attempts'] if old else 0)+1
+                c.execute('INSERT INTO v3_quiz VALUES(?,?,?,?,?) ON CONFLICT(user_id,lesson) DO UPDATE SET answers=excluded.answers,score=excluded.score,attempts=excluded.attempts',(uid,quiz_key(lesson),json.dumps(answers),score,attempts));c.commit()
                 return self.respond(200,{'answers':answers,'score':score,'attempts':attempts,'total':5})
             if p=='/api/logout' and method=='POST':
                 c.execute('DELETE FROM sessions WHERE token=?',(u['token'],));c.commit();return self.respond(200,{'ok':True},headers={'Set-Cookie':'session=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict'})

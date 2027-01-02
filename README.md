@@ -1,8 +1,8 @@
 # AI: From Prompt to System
 
-**A guided path from a recurring task to a service you can run yourself.** We are building a learning platform that gives first-time builders access to deployment infrastructure through OpenAI tools and a small set of connectors.
+**The eight-session foundation course teaches everyday AI use and practical automation.** Participants turn notes into verified commitments, compare offers, and test a scheduled review. They measure time spent checking the work and decide which steps to keep. Existing tools and a manual fallback are enough.
 
-Imagine finishing a meeting with three pages of notes. You ask ChatGPT to separate decisions from suggestions, check each commitment against the notes and save a useful review routine. Once you have used it several times, you turn it into a small app. A colleague opens a private link, corrects a due date and confirms the summary. When an update breaks the app, you can restore yesterday’s version.
+[Intro to vibe coding](vibe_coding/README.md) is a separate course in development for first-time builders. It takes one useful routine through design, an AI-assisted build and private deployment.
 
 The difficult step for a beginner is often everything between a working prototype and that first link. Our proposed deployment connector handles server setup, private connectivity, release checks and recovery. The learner chooses who gets access, approves changes and can see what actually happened.
 

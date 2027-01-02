@@ -1,3 +1,5 @@
+> Scope: the separate introductory vibe coding course. Foundation learners use existing tools.
+
 # From a first prompt to a running service
 
 [Project home](../README.md) · Proposed infrastructure · First reference app — meeting follow-up

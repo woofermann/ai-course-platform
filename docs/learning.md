@@ -6,7 +6,7 @@ The guiding question is **where did the time saved by AI go?** A fast draft can 
 
 ## Eight two-hour sessions
 
-Use five sessions to develop everyday practices. Build a service in the final three only after a useful routine has emerged. A participant who needs a safe example can follow the same meeting throughout the course.
+All eight sessions use existing tools. Learners can complete the course without coding, hosting, API credentials or a paid integration.
 
 | Session | Practice | What carries forward |
 | --- | --- | --- |
@@ -15,9 +15,9 @@ Use five sessions to develop everyday practices. Build a service in the final th
 | 3. Build a personal knowledge base | Organize notes, tables, files and contact history. Compare two sources, including a screenshot or video excerpt | A source map with ownership, dates and the current version |
 | 4. Run the day | Turn a voice note into a task, distinguish proposed meetings from confirmed events, prepare a briefing and review commitments | A morning review across a calendar, inbox, task manager and customer records |
 | 5. Delegate recurring work | Repeat the review manually, try a scheduled trigger, then compare an agent that selects its next action. Assign research, analysis and checking roles | A repeatable routine with stop conditions, escalation and human approval |
-| 6. Design a service | Select one routine. Supply goals, audience, essential functions and a rough design preference. Generate an initial prompt, inspect the prototype, revise it and approve the full specification | A reviewed design and build brief |
-| 7. Build with OpenAI | Give the brief to ChatGPT and Codex. Build the first version with one AI feature, inspect a failure and download the source ZIP | A runnable version, sample inputs and a release candidate |
-| 8. Launch and evaluate | Connect a target, deploy a private preview, check access, rehearse recovery and demonstrate the real task | A verified link, owner, running cost, fallback and follow-up date |
+| 6. Compare options | Check a screenshot against an email, flag missing fees and revise a decision | A comparison with traceable figures |
+| 7. Schedule a morning briefing | Try two runs with one changed deadline. A recurring reminder plus manual input is the fallback | A tested routine with clear limits on access |
+| 8. Measure the benefit | Compare similar tasks, include review time and identify omissions | A reusable routine and a two-week review date |
 
 A typical session spends 10 minutes on a quiz, 20 on principles, 15 on a demonstration, 45 on guided practice, 20 on independent use and 10 on review. Use one five-question quiz before theory. Start with a diagnostic in session one and revisit the previous lesson thereafter. Give brief explanations and let the learner retry.
 
@@ -32,10 +32,10 @@ Embed short slide groups at the point of need. Teach concepts through examples a
 | Learning | Resume a lesson, quiz or exercise |
 | Tools | Reuse prompts, skills, assistants and automations |
 | Knowledge | Locate approved sources, notes and their history |
-| Projects | Reopen a prototype, specification, source package or deployment |
+| Projects (separate coding course) | Reopen a prototype, specification, source package or deployment |
 | Progress | Compare baseline, final task and continued use |
 
-The instructor workspace should support programs, cohorts, participant preview, feedback and aggregate outcomes. Keep teacher criteria out of learner instructions. Preserve imported answers and their provenance. Let learners explore alternatives, then choose one for the build. Reference the selected answer in later steps. Link sheet rows by stable IDs and revisions, surface conflicts and display pending synchronization separately from local saves.
+The instructor workspace should support programs, cohorts, participant preview, feedback and aggregate outcomes. Keep teacher criteria out of learner instructions. Preserve imported answers and their provenance. Let learners explore alternatives, then choose one for repeat use. Reference the selected answer in later steps. Link sheet rows by stable IDs and revisions, surface conflicts and display pending synchronization separately from local saves.
 
 ## What counts as improvement
 

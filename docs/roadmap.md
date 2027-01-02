@@ -1,3 +1,5 @@
+> Scope: the separate introductory vibe coding course. Foundation learners use existing tools.
+
 # Pilot and open-source roadmap
 
 [Project home](../README.md) · Proposed milestones and evidence
