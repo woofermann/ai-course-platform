@@ -19,7 +19,7 @@ All eight sessions use existing tools. Learners can complete the course without 
 | 7. Schedule a morning briefing | Try two runs with one changed deadline. A recurring reminder plus manual input is the fallback | A tested routine with clear limits on access |
 | 8. Measure the benefit | Compare similar tasks, include review time and identify omissions | A reusable routine and a two-week review date |
 
-A typical session spends 10 minutes on a quiz, 20 on principles, 15 on a demonstration, 45 on guided practice, 20 on independent use and 10 on review. Use one five-question quiz before theory. Start with a diagnostic in session one and revisit the previous lesson thereafter. Give brief explanations and let the learner retry.
+Each two-hour session includes a 10-minute quiz, 80 minutes across the concept and individual practice modules, a 20-minute guided example between them and a 10-minute review. Follow a supplier conversation from an uncertain delivery date to a monitored commitment, or bring a personal example. Use one five-question quiz before theory. Start with a diagnostic in session one and revisit the previous lesson thereafter. Give brief explanations and let the learner retry.
 
 ## Portal experience
 
